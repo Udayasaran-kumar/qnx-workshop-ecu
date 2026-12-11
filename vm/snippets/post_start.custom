@@ -1,0 +1,15 @@
+# local/snippets/post_start.custom
+# Commands executed from post_startup.sh. Executed at the end of system startup whether slm is in use
+# or not
+#
+# To allow resource managers to be run properly with and without security policies, command lines
+# should be written in one of the following forms:
+#
+#     START(resmgr_t) resmgr DROPROOT(resmgr_uid)
+#     STARTU(resmgr_t, resmgr_uid) resmgr
+# Where resmgr_t is the security type name (arbitrary but usually the name of the resmgr with _t appended),
+# and resmgr_uid is the id to use for both uid and gid.  DROPROOT is used only in cases where the
+# resource manager supports a -U option for switching to non-root.
+echo "---> Starting ecud (DoIP/UDS diagnostic ECU)"
+mkdir -p /data/var/log; /system/bin/ecud > /data/var/log/ecud.log 2>&1 &
+(sleep 8; echo "---> QNX evidence: processes"; pidin -F "%a %b %N %p %J" | grep -E "ecud|wheelsim"; echo "---> /dev/name/local"; ls /dev/name/local; echo "---> cat /dev/ecu/dtc"; cat /dev/ecu/dtc) &

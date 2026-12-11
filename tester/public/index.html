@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Workshop Tester · DoIP/UDS</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 18 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 12l5-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
+        <span>Workshop Tester</span>
+        <small>ISO 13400 DoIP · ISO 14229 UDS</small>
+      </div>
+      <form id="connect" class="conn">
+        <input id="host" value="127.0.0.1" aria-label="ECU host" spellcheck="false" />
+        <input id="port" value="13400" aria-label="DoIP port" inputmode="numeric" />
+        <button id="discover" type="button" class="ghost">Discover</button>
+        <button id="connectBtn" type="submit">Connect</button>
+      </form>
+      <div id="link" class="pill off">Offline</div>
+    </header>
+
+    <main class="grid">
+      <section class="card vehicle">
+        <h2>Vehicle</h2>
+        <dl>
+          <dt>VIN</dt><dd id="vin" class="mono">—</dd>
+          <dt>ECU software</dt><dd id="sw" class="mono">—</dd>
+          <dt>Logical address</dt><dd class="mono">0x1001</dd>
+          <dt>Workshop code</dt><dd id="workshop" class="mono">—</dd>
+        </dl>
+        <div class="badges">
+          <span id="session" class="badge">Default session</span>
+          <span id="lock" class="badge locked">🔒 Locked</span>
+        </div>
+      </section>
+
+      <section class="card live">
+        <h2>Live data</h2>
+        <div class="gauge">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <path d="M20 110 A80 80 0 0 1 180 110" class="track" />
+            <path id="arc" d="M20 110 A80 80 0 0 1 180 110" class="fill" />
+          </svg>
+          <div class="read"><span id="speed">—</span><small>km/h wheel speed</small></div>
+        </div>
+        <div class="row">
+          <div class="mini"><span id="brake" class="lamp"></span>Brake light</div>
+          <div class="mini"><b id="misses">0</b>deadline misses</div>
+        </div>
+      </section>
+
+      <section class="card dtcs">
+        <h2>Fault memory <span id="dtcCount" class="count">0</span></h2>
+        <table>
+          <thead><tr><th>DTC</th><th>Description</th><th>Status</th></tr></thead>
+          <tbody id="dtcBody"><tr><td colspan="3" class="empty">No faults stored</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="card actions">
+        <h2>Workshop actions</h2>
+        <div class="btns">
+          <button data-act="extended">Extended session</button>
+          <button data-act="unlock">Security unlock</button>
+          <button data-act="clear">Clear faults</button>
+          <button data-act="restart">Restart sensor component</button>
+          <button data-act="selftest" class="ghost">Run self-test</button>
+          <button data-act="reset" class="ghost">ECU reset</button>
+        </div>
+        <form id="writeForm" class="write">
+          <input id="writeVal" maxlength="16" placeholder="New workshop code" aria-label="Workshop code" />
+          <button type="submit" class="ghost">Write</button>
+        </form>
+        <details class="dev">
+          <summary>Demo controls</summary>
+          <div class="btns">
+            <button data-act="inject" class="warn">Inject sensor fault</button>
+            <button data-act="badkey" class="warn">Try wrong key</button>
+          </div>
+        </details>
+        <p id="result" class="result" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card trace">
+        <h2>Bus trace</h2>
+        <ol id="traceList" class="mono"></ol>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

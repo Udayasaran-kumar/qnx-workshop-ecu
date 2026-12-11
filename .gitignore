@@ -1,0 +1,9 @@
+build/
+__pycache__/
+node_modules/
+.DS_Store
+# working notes, not part of the project
+LOGBOOK.md
+RESEARCH.md
+SETUP-FOR-USER.md
+CLAUDE.md

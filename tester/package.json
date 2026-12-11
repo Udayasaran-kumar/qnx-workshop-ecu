@@ -1,0 +1,13 @@
+{
+  "name": "workshop-tester",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Web workshop tester for the QNX DoIP/UDS ECU",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test \"test/*.test.ts\""
+  }
+}

@@ -1,0 +1,4 @@
+# local/snippets/system_files.custom  (replace REPO with the absolute path of this repo)
+# Placeholder for local list of files to add to system partition
+[perms=0755] bin/ecud=REPO/ecu/build/qnx/x86_64/ecud
+[perms=0755] bin/wheelsim=REPO/ecu/build/qnx/x86_64/wheelsim
