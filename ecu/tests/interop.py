@@ -90,6 +90,8 @@ if info is not None:
     ok(f"UDP vehicle identification: VIN {info.vin}, address 0x{info.logical_address:04X}")
 
 with Client(DoIPClientUDSConnector(doip), config=config) as c:
+    # The session is ECU-wide: start from the default (locked) session, whatever another tester left.
+    c.change_session(DiagnosticSessionControl.Session.defaultSession)
     assert c.read_data_by_identifier(0xF190).service_data.values[0xF190] == "WQNXDEMO000000001"
     ok("0x22 read VIN")
     speed = c.read_data_by_identifier(0x0100).service_data.values[0x0100][0] / 100

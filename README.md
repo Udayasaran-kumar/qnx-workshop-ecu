@@ -67,7 +67,7 @@ ECU_HOST=127.0.0.1 node tester/src/server.ts       # then open http://localhost:
 python ecu/tests/interop.py 127.0.0.1              # 15 protocol checks against the QNX ECU
 ```
 
-In the QNX shell: `cat /dev/ecu/dtc`, `pidin | grep -E "ecud|wheelsim"`, `slay wheelsim` (watch the fault appear in the tester).
+In the QNX shell: `cat /dev/ecu/dtc`, `pidin | grep -e ecud -e wheelsim`, `slay wheelsim` (watch the fault appear in the tester).
 
 ## Results (QNX 8.0 in QEMU on the Mac)
 
